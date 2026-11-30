@@ -1,0 +1,9 @@
+# build artifacts
+store/*.zip
+
+# secrets (CRX packing private keys — never commit)
+*.pem
+
+# OS junk
+Thumbs.db
+.DS_Store

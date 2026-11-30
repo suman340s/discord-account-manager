@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "102",
+  "name": "Account Manager for Discord",
+  "version": "0.1",
+  "description": "Get, copy and set your Discord token. Save accounts and switch instantly.",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://discord.com/*",
+    "https://*.discord.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://discord.com/*", "https://*.discord.com/*"],
+      "js": ["content/boot-fix.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Discord Account Manager",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsOTTcgetGkkfuKk2P+R1Hyi4YaLpZHslciXfzhjrpbpe6sxWFrY92Jua4tZQFBvp0shneMjIjQTSELAMWkcBo4MMG15NqDHixbpgOLjd4mUnMSQEALg6972in717YwEaEBRw13Jht3ptzC+tHKb/0BKxGTH43ZVx+5hwITlM/wIxBR7YXDEvZRcLh1ut58SBCVqX3hxA7xcPit8kTs3UoinCNlZ6uLZxDBrCFGTtHw6XvqIv7DPUkU7jfCZH80H3XCZTeCtVXK9swLGyTL+hNywzw4bE/4lvOVEdKHyGBC6iYPDd47JAfcuauMQZk2R/RFOjuHYOHbbsope6pQv8wwIDAQAB"
+}

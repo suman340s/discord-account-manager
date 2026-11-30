@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Discord Account Manager</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="head">
+    <div class="brand">
+      <img class="logo" src="../icons/icon48.png" srcset="../icons/icon48.png 48w, icons/icon128.png 128w" sizes="34px" width="34" height="34" alt="" />
+      <div class="titles">
+        <h1>Account Manager</h1>
+        <span class="sub" id="pageStatus">checking Discord…</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- STATUS CARD -->
+    <section class="card status-card">
+      <div class="row">
+        <span class="dot" id="statusDot"></span>
+        <div class="grow">
+          <div class="label">Current token</div>
+          <div class="token" id="tokenPreview">—</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="copyBtn" disabled>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+          Copy
+        </button>
+        <button class="btn" id="saveBtn" disabled>Save account</button>
+      </div>
+    </section>
+
+    <!-- SET TOKEN -->
+    <section class="card">
+      <div class="label">Log in with a token</div>
+      <div class="field">
+        <input type="password" id="tokenInput" placeholder="Paste token (MTIz…" autocomplete="off" spellcheck="false" />
+        <button class="eye" id="eyeBtn" title="Show/Hide">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 5c-5 0-9 4.5-10 7 1 2.5 5 7 10 7s9-4.5 10-7c-1-2.5-5-7-10-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+        </button>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="loginBtn">Use token</button>
+      </div>
+      <div class="hint" id="loginHint">You'll be redirected to discord.com and logged in.</div>
+    </section>
+
+    <!-- ACCOUNTS -->
+    <section class="card">
+      <div class="row space">
+        <div class="label">Saved accounts <span class="count" id="acctCount">0</span></div>
+        <button class="link danger" id="clearAllBtn">Clear all</button>
+      </div>
+      <div class="accounts" id="accountList">
+        <div class="loading"><span class="spinner"></span>Loading accounts…</div>
+      </div>
+    </section>
+
+    <footer>
+      For your own accounts only
+    </footer>
+  </main>
+
+  <!-- CONFIRM OVERLAY -->
+  <div class="overlay" id="confirmOverlay" hidden>
+    <div class="dialog">
+      <div class="label">Are you sure?</div>
+      <p id="confirmText" class="dialog-text"></p>
+      <div class="actions end">
+        <button class="btn" id="confirmNo">Cancel</button>
+        <button class="btn danger" id="confirmYes">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
